@@ -3,6 +3,12 @@ __pycache__/
 *.py[cod]
 *$py.class
 
+# IDE files
+.idea
+.vscode
+
+.DS_Store
+
 # C extensions
 *.so
 
