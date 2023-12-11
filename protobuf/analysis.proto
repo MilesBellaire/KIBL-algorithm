@@ -1,0 +1,84 @@
+syntax = "proto3";
+
+service Analysis {
+  rpc AnalyzeProductsDog (AnalyzeProductsDogRequest) returns (AnalyzeProductsResponse) {}
+  rpc AnalyzeProductsCat (AnalyzeProductsCatRequest) returns (AnalyzeProductsResponse) {}
+}
+
+message AnalyzeProductsResponse {
+  repeated ProductAnalysisProto analysis = 1;
+}
+
+message AnalyzeProductsDogRequest {
+  DogProto dog = 1;
+  repeated ProductProto product = 2;
+}
+
+message AnalyzeProductsCatRequest {
+  CatProto cat = 1;
+  repeated ProductProto product = 2;
+}
+
+message ProductAnalysisProto {
+  int32 productId = 1;
+  int32 score = 2;
+  repeated string badIngredients = 3;
+  repeated string cautionedIngredients = 4;
+  repeated string goodIngredients = 5;
+}
+
+message ProductProto {
+  int32 id = 1;
+  string name = 2;
+  int32 calories = 3;
+  string ingredients = 4;
+  int32 avgRating = 5;
+  GuaranteedAnalysisProto guaranteedAnalysis = 6;
+}
+
+message CatProto {
+  int32 id = 1;
+  string birthDate = 2;
+  GenderEnumProto gender = 3;
+  repeated string ingredients = 4;
+  repeated string medicalConditions = 5;
+  string breed = 6;
+  FitnessEnumProto fitness = 7;
+  BodyConditionEnumProto bodyConditionEnum = 8;
+  int32 weight = 9;
+}
+
+message DogProto {
+  int32 id = 1;
+  string birthDate = 2;
+  GenderEnumProto gender = 3;
+  repeated string ingredients = 4;
+  repeated string medicalConditions = 5;
+  string breed = 6;
+  FitnessEnumProto fitness = 7;
+  BodyConditionEnumProto bodyConditionEnum = 8;
+  int32 weight = 9;
+}
+
+message GuaranteedAnalysisProto {
+  string property = 1;
+  string value = 2;
+}
+
+enum GenderEnumProto {
+  male = 0;
+  female = 1;
+}
+
+enum BodyConditionEnumProto {
+  underWeight = 0;
+  normalWeight = 1;
+  overWeight = 2;
+}
+
+enum FitnessEnumProto {
+  lessActive = 0;
+  semiActive = 1;
+  active = 2;
+  highlyActive = 3;
+}
