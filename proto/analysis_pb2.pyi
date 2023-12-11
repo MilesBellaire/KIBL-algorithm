@@ -80,10 +80,10 @@ class ProductProto(_message.Message):
     id: int
     name: str
     calories: int
-    ingredients: str
+    ingredients: _containers.RepeatedScalarFieldContainer[str]
     avgRating: int
-    guaranteedAnalysis: GuaranteedAnalysisProto
-    def __init__(self, id: _Optional[int] = ..., name: _Optional[str] = ..., calories: _Optional[int] = ..., ingredients: _Optional[str] = ..., avgRating: _Optional[int] = ..., guaranteedAnalysis: _Optional[_Union[GuaranteedAnalysisProto, _Mapping]] = ...) -> None: ...
+    guaranteedAnalysis: _containers.RepeatedCompositeFieldContainer[GuaranteedAnalysisProto]
+    def __init__(self, id: _Optional[int] = ..., name: _Optional[str] = ..., calories: _Optional[int] = ..., ingredients: _Optional[_Iterable[str]] = ..., avgRating: _Optional[int] = ..., guaranteedAnalysis: _Optional[_Iterable[_Union[GuaranteedAnalysisProto, _Mapping]]] = ...) -> None: ...
 
 class CatProto(_message.Message):
     __slots__ = ("id", "birthDate", "gender", "ingredients", "medicalConditions", "breed", "fitness", "bodyConditionEnum", "weight")

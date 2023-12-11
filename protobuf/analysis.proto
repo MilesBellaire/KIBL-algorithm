@@ -31,9 +31,9 @@ message ProductProto {
   int32 id = 1;
   string name = 2;
   int32 calories = 3;
-  string ingredients = 4;
+  repeated string ingredients = 4;
   int32 avgRating = 5;
-  GuaranteedAnalysisProto guaranteedAnalysis = 6;
+  repeated GuaranteedAnalysisProto guaranteedAnalysis = 6;
 }
 
 message CatProto {
